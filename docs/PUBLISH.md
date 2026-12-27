@@ -72,7 +72,7 @@ git push -u origin main
 - 打开 **Actions → ESP32-S3 firmware**，确认 USB 和 Wi-Fi 两项均成功。USB 构建运行主机测试并上传固件 ZIP 和校验文件。Wi-Fi 构建使用临时随机密码，只编译，不上传。工作流不会自动创建 Release。
 - 检查首页、图片和许可证。建议在仓库 Settings 的安全设置中开启 **Private vulnerability reporting**。
 - 在仓库首页 **About** 旁点击齿轮，可添加 `esp32s3`、`cmsis-dap`、`swd`、`debug-probe`、`esp-idf`、`tinyusb`、`pyocd`、`openocd`、`rfc2217` 等 Topics。
-- 建议把 PC-DAP 作为独立仓库发布。先检查 GPL 授权、厂商 Pack 和个人配置。公开后再在双方 README 添加真实链接。
+- [PC-DAP](https://github.com/makabaka2240/PC-DAP) 单独维护。接口变化时请更新双方 README、[兼容说明](PC_DAP.md)和发布说明。
 
 ## 5. 发布 v0.1.0 测试固件
 

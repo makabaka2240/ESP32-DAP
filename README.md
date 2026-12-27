@@ -1,6 +1,6 @@
 # ESP32-DAP
 
-[English](README_EN.md) · [完整手册](docs/GUIDE.md) · [接线](docs/hardware/pinout.md) · [烧录说明](docs/FLASH.md) · [验证记录](docs/TESTING.md)
+[English](README_EN.md) · [PC-DAP 上位机](https://github.com/makabaka2240/PC-DAP) · [完整手册](docs/GUIDE.md) · [接线](docs/hardware/pinout.md) · [烧录说明](docs/FLASH.md) · [验证记录](docs/TESTING.md)
 
 用一块 **ESP32-S3** 给外部 MCU 烧录、调试和查看串口日志。电脑通过原生 USB 连接后，可同时使用 CMSIS-DAP HID 和 CDC 串口。自行启用 Wi-Fi 后，还可通过 EDAP 进行无线下载，或通过 RFC2217 使用同一路串口。
 
@@ -26,6 +26,10 @@
 
 3. 连接原生 USB 口，确认同时出现 `CMSIS-DAP HID` 和 `Target UART Bridge`。先断开目标板，短接 GPIO17 / 18 做[串口回环](docs/GUIDE.md#72-回环测试)，完成后拆掉跳线。
 4. **连接目标 MCU**。按图接线后，用支持 CMSIS-DAP HID 的 OpenOCD、pyOCD 或 IDE 选择 SWD，先从 1 MHz 试起。查看 [STM32F1 示例](docs/GUIDE.md#62-openocd-示例连接-stm32f1)。具体芯片支持取决于电脑端工具和 Flash 算法，示例型号尚待实测。
+
+## 配套上位机
+
+使用 [PC-DAP](https://github.com/makabaka2240/PC-DAP) 可通过图形界面和命令行烧录目标 MCU、校验程序及查看串口波形。安装 [v0.1.0 USB 固件](https://github.com/makabaka2240/ESP32-DAP/releases/tag/v0.1.0) 后，请在上位机中选择 **有线 USB**。选择 Wi-Fi 前需自行启用无线并重烧探针。详见[配套说明](docs/PC_DAP.md)。
 
 ## 启用无线
 

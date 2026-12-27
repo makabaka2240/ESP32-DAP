@@ -1,6 +1,6 @@
 # ESP32-DAP
 
-[中文](README.md) · [Pinout](docs/hardware/pinout.md) · [Test record](docs/TESTING.md) · [License](LICENSE)
+[中文](README.md) · [PC-DAP desktop client](https://github.com/makabaka2240/PC-DAP) · [Pinout](docs/hardware/pinout.md) · [Test record](docs/TESTING.md) · [License](LICENSE)
 
 An ESP32-S3 debug probe for SWD programming and debugging, with USB CDC and optional Wi-Fi access to the target UART.
 
@@ -32,7 +32,7 @@ An ESP32-S3 debug probe for SWD programming and debugging, with USB CDC and opti
 
 Use `idf.py menuconfig` → **ESP32-DAP** to enable wireless services. Set a unique WPA2 passphrase (8–63 bytes), rebuild and flash. The passphrase is embedded in local configuration and firmware. Keep both private. Connect to `ESP32-DAP-Setup` and visit `http://192.168.4.1/`. The access point stays active after joining a router.
 
-**Use an isolated, trusted network.** HTTP (80), EDAP v1 (3240) and RFC2217 (2217) have no application authentication or TLS. EDAP requires a compatible client such as PC-DAP, distributed separately. USB and EDAP share exclusive SWD access. An open CDC port takes priority over RFC2217.
+**Use an isolated, trusted network.** HTTP (80), EDAP v1 (3240) and RFC2217 (2217) have no application authentication or TLS. EDAP requires a compatible client such as [PC-DAP](https://github.com/makabaka2240/PC-DAP). When using the prebuilt USB firmware, select wired USB in PC-DAP instead of its default Wi-Fi mode. USB and EDAP share exclusive SWD access. An open CDC port takes priority over RFC2217.
 
 Run `python3 -m unittest discover -s tests -v` with a host C compiler. In an activated ESP-IDF environment, `python scripts/release.py` creates a clean USB-only ZIP and checksum under `dist/`.
 
