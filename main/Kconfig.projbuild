@@ -1,0 +1,22 @@
+menu "ESP32-DAP"
+
+    config DAP_ENABLE_WIFI
+        bool "Enable Wi-Fi, HTTP setup, EDAP and RFC2217"
+        default n
+        help
+            Only enable on an isolated, trusted network. The access point stays
+            active in station mode. Services have no application authentication.
+
+    if DAP_ENABLE_WIFI
+        config DAP_AP_SSID
+            string "Access point name (1-32 bytes)"
+            default "ESP32-DAP-Setup"
+
+        config DAP_AP_PASSWORD
+            string "WPA2 access point password (8-63 bytes)"
+            default ""
+            help
+                Set a unique passphrase. This is stored in sdkconfig and embedded
+                in the firmware. Never publish this configuration or its binaries.
+    endif
+endmenu

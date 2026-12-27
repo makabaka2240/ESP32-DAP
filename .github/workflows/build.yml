@@ -1,0 +1,53 @@
+name: ESP32-S3 firmware
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    container: espressif/idf:v5.5.4
+    timeout-minutes: 25
+    strategy:
+      matrix:
+        mode: [usb, wifi]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test protocol and build USB release
+        if: matrix.mode == 'usb'
+        run: |
+          . "$IDF_PATH/export.sh"
+          python -m unittest discover -s tests -v
+          python scripts/release.py
+          cd dist
+          sha256sum -c *.zip.sha256
+      - name: Compile wireless configuration without publishing it
+        if: matrix.mode == 'wifi'
+        run: |
+          . "$IDF_PATH/export.sh"
+          python - <<'PY'
+          import secrets
+          with open("sdkconfig.defaults", "a") as config:
+              print("\nCONFIG_DAP_ENABLE_WIFI=y", file=config)
+              print(f'CONFIG_DAP_AP_PASSWORD="{secrets.token_hex(16)}"', file=config)
+          PY
+          idf.py build
+          grep -qx 'CONFIG_DAP_ENABLE_WIFI=y' sdkconfig
+      - uses: actions/upload-artifact@v4
+        if: matrix.mode == 'usb'
+        with:
+          name: ESP32-DAP-usb
+          path: |
+            dist/*.zip
+            dist/*.zip.sha256
+          if-no-files-found: error

@@ -1,0 +1,66 @@
+if(CONFIG_DAP_ENABLE_WIFI)
+    set(network_sources
+        "../driver/tcp_dap/edap_protocol.c"
+        "../driver/rfc2217_uart/rfc2217_driver.c"
+        "../driver/wifi/wifi_driver.c"
+        "../driver/wifi/wifi_storage.c"
+        "../app/remote_app/tcp_dap_server.c"
+        "../app/remote_app/rfc2217_app.c"
+        "../app/wifi_app/wifi_app.c"
+        "../app/wifi_app/wifi_manager.c"
+        "../app/wifi_app/web_server.c"
+    )
+endif()
+
+idf_component_register(
+    SRCS
+        ${network_sources}
+        "main.c"
+        "../app/app.c"
+        "../board/dap_board.c"
+        "../board/info_board.c"
+        "../board/uart_board.c"
+        "../driver/cmsis_dap/DAP.c"
+        "../driver/cmsis_dap/SW_DP.c"
+        "../driver/cmsis_dap/SWO.c"
+        "../driver/usb/tusb_descriptor.c"
+        "../driver/usb/usb_hid/usb_hid_driver.c"
+        "../driver/usb/usb_cdc/usb_cdc_driver.c"
+        "../app/dap_app/dap_app.c"
+        "../app/usb_app/usb_hid_app.c"
+        "../app/usb_app/usb_cdc_app.c"
+    INCLUDE_DIRS
+        "."
+        "../app"
+        "../board"
+        "../config"
+        "../driver/cmsis_dap"
+        "../driver/usb/usb_hid"
+        "../driver/usb/usb_cdc"
+        "../driver/tcp_dap"
+        "../driver/rfc2217_uart"
+        "../driver/wifi"
+        "../app/dap_app"
+        "../app/usb_app"
+        "../app/remote_app"
+        "../app/wifi_app"
+    REQUIRES
+        espressif__tinyusb
+        driver
+        freertos
+        esp_timer
+        esp_app_format
+        usb
+        esp_event
+        esp_netif
+        esp_wifi
+        nvs_flash
+        esp_http_server
+        igrr__rfc2217-server
+        espressif__mdns
+    WHOLE_ARCHIVE
+)
+
+# The component and application must use the same class/endpoint configuration.
+idf_component_get_property(tinyusb_lib espressif__tinyusb COMPONENT_LIB)
+target_include_directories(${tinyusb_lib} PRIVATE "${CMAKE_CURRENT_LIST_DIR}")

@@ -1,0 +1,85 @@
+# Operating system metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+.directory
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Temporary files and logs
+*~
+*.swp
+*.swo
+*.bak
+*.tmp
+*.log
+
+# Build directories, including build_fresh and build.before-python-fix
+build/
+build_*/
+build.*/
+build-*/
+*.o
+*.a
+*.out
+*.exe
+*.bin
+*.elf
+*.map
+flasher_args.json
+
+# Local ESP-IDF configuration; publish sdkconfig.defaults instead
+sdkconfig
+sdkconfig.old
+sdkconfig.backup*
+
+# Downloaded dependencies and local ESP-IDF tools
+managed_components/
+**/components/.idf/
+.espressif/
+# Keep main/idf_component.yml and dependencies.lock in version control.
+
+# CMake generated files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+CTestTestfile.cmake
+compile_commands.json
+
+# Python caches, packages and environments
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.egg-info/
+dist/
+venv/
+.venv/
+env/
+
+# Local editor and assistant settings
+.vscode/
+.idea/
+.agents/
+.codex/
+.clangd/
+.ccls-cache/
+*.user
+*.workspace
+*.suo
+*.sln.docstates
+
+# Local credentials (publish only sanitized examples)
+.aws/
+.env
+.env.*
+!.env.example
+
+# Local menuconfig exports, private overrides and release outputs
+sdkconfig.defaults.*
+sdkconfig.local*
+*.pem
+*.key
+*.p12

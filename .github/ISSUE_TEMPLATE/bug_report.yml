@@ -1,0 +1,31 @@
+name: 问题报告
+description: 描述编译、USB、调试、配网或串口故障
+body:
+  - type: markdown
+    attributes:
+      value: 安全问题请先阅读 SECURITY.md。请移除密码、SSID、序列号、个人路径和私有固件。
+  - type: textarea
+    id: environment
+    attributes:
+      label: 测试环境
+      description: 固件版本或提交、USB 或无线模式、探针板型及 Flash / PSRAM、系统、工具版本、目标 MCU 和接线。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从启动开始列出操作，注明 SWD 频率或串口参数。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期结果与实际现象
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 脱敏日志
+      render: text

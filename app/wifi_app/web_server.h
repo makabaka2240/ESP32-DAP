@@ -1,0 +1,26 @@
+#ifndef WEB_SERVER_H
+#define WEB_SERVER_H
+
+#include "esp_err.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/**
+ * @brief 启动 HTTP Web Server
+ *
+ * @return ESP_OK 启动成功
+ */
+esp_err_t web_server_start(void);
+
+/**
+ * @brief 停止 HTTP Web Server
+ */
+void web_server_stop(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* WEB_SERVER_H */

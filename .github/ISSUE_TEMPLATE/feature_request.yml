@@ -1,0 +1,16 @@
+name: 功能建议
+description: 提议新的板型、工具适配或使用方式
+body:
+  - type: textarea
+    id: use
+    attributes:
+      label: 你想完成什么操作？目前遇到了什么限制？
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 希望的行为和验证方法
+      description: 可列出板型、工具版本、预期输入输出及兼容性要求。
+    validations:
+      required: true
